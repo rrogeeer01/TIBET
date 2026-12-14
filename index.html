@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1417">
+  <title>TIBET</title>
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
+  <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+  <meta name="description" content="Ropa técnica confeccionada a mano por modista. Explora la colección de TIBET en vista 360°.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Barra superior flotante -->
+  <header class="top-bar" role="banner">
+    <a href="#top" id="brand-home-btn" class="pill brand-pill" aria-label="TIBET, volver al inicio">
+      <span class="brand-mark-box" aria-hidden="true">
+        <img src="assets/tibet-logo.png" alt="" class="brand-logo-img">
+      </span>
+      <span class="brand-text-group">
+        <!-- Logotipo tipográfico TIBET extra-bold ancho fiel a la identidad de marca -->
+        <svg class="brand-wordmark" viewBox="0 0 192 36" width="108" height="20" role="img" aria-label="TIBET">
+          <path fill="currentColor" fill-rule="evenodd" d="
+            M0 2 H38 V10 H24 V34 H14 V10 H0 Z
+            M44 2 H54 V34 H44 Z
+            M62 2 H90 C98 2 102 5.8 102 10.4 C102 14.2 99.2 16.4 95.6 17.4 C100.2 18.4 103 21 103 25.4 C103 30.4 98.6 34 90 34 H62 Z
+            M72 8.8 V14.6 H87.2 C90.4 14.6 92 13.4 92 11.7 C92 10 90.4 8.8 87.2 8.8 Z
+            M72 20.6 V27.2 H88.2 C91.6 27.2 93.2 25.8 93.2 23.9 C93.2 22 91.6 20.6 88.2 20.6 Z
+            M110 2 H146 V9.8 H120 V14.4 H143 V21.4 H120 V26.2 H146 V34 H110 Z
+            M152 2 H190 V10 H176 V34 H166 V10 H152 Z
+          "/>
+        </svg>
+      </span>
+    </a>
+
+    <nav class="pill nav-pill" aria-label="Navegación principal">
+      <button type="button" class="nav-link is-active" data-nav="explore">EXPLORAR</button>
+      <button type="button" class="nav-link" data-nav="shop">TIENDA</button>
+      <button type="button" class="nav-link" data-nav="collection">COLECCIÓN</button>
+      <button type="button" class="nav-link" data-nav="atelier">LA MARCA</button>
+    </nav>
+
+    <button type="button" id="open-cart-btn" class="pill cart-pill" aria-label="Abrir carrito">
+      <svg class="cart-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 8h12l1 12H5L6 8Z"/>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+      </svg>
+      <span>CARRITO</span>
+      <span id="cart-count" class="cart-badge">0</span>
+    </button>
+  </header>
+
+  <!-- Escena panorámica única continua a pantalla completa -->
+  <main id="top" class="hero-viewport">
+    <div class="scene-stage" id="scene-stage">
+      <img
+        id="hero-image"
+        src="assets/hero-panorama.jpg"
+        alt="Panorámica continua TIBET con cuatro personas en el paisaje"
+        draggable="false"
+      >
+      <!-- Zonas clicables completamente invisibles sobre el cuerpo de cada persona -->
+      <div id="hotspots-layer" class="hotspots-layer" aria-label="Explorar looks en 360 grados"></div>
+    </div>
+
+    <!-- Titular editorial izquierdo -->
+    <section class="hero-editorial" aria-label="Presentación TIBET">
+      <h1 class="hero-title">
+        <span>DEL</span>
+        <span>ACANTILADO</span>
+        <span>A LA</span>
+        <span>CUMBRE.</span>
+      </h1>
+      <p class="hero-subtitle">
+        Ropa técnica confeccionada a mano por modista. Haz clic en cualquier persona para explorar su look en 360°.
+      </p>
+    </section>
+  </main>
+
+  <!-- Tienda de prendas sueltas -->
+  <section id="shop-view" class="shop-view" aria-label="Tienda de prendas sueltas" hidden>
+    <div class="shop-inner">
+      <div id="shop-categories" class="shop-categories" role="tablist" aria-label="Categorías de tienda"></div>
+
+      <div class="shop-toolbar">
+        <div class="shop-heading-group">
+          <h2 id="shop-heading" class="shop-heading">Ver Todo</h2>
+          <span id="shop-count" class="shop-count">(8)</span>
+        </div>
+        <label class="shop-sort-wrap">
+          <span class="shop-sort-label">Ordenar por</span>
+          <select id="shop-sort" class="shop-sort-select" aria-label="Ordenar prendas">
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="shop-grid" class="shop-grid"></div>
+    </div>
+  </section>
+
+  <!-- Colección (looks completos a pantalla completa, igual que Tienda) -->
+  <section id="collection-view" class="shop-view collection-view" aria-label="Colección de looks" hidden>
+    <div class="shop-inner">
+      <div id="collection-filters" class="shop-categories" role="tablist" aria-label="Filtros de colección"></div>
+
+      <div class="shop-toolbar">
+        <div class="shop-heading-group">
+          <h2 id="collection-heading" class="shop-heading">Colección</h2>
+          <span id="collection-count" class="shop-count">(4)</span>
+        </div>
+        <label class="shop-sort-wrap">
+          <span class="shop-sort-label">Ordenar por</span>
+          <select id="collection-sort" class="shop-sort-select" aria-label="Ordenar looks">
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="collection-grid" class="shop-grid"></div>
+    </div>
+  </section>
+
+  <!-- Modal Visor 360° -->
+  <div id="modal-360" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="viewer-garment-title" hidden>
+    <div class="modal-backdrop" data-close-modal="modal-360"></div>
+    <div class="modal-card viewer-card">
+      <button type="button" class="modal-close" data-close-modal="modal-360" aria-label="Cerrar visor 360°">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="viewer-layout">
+        <!-- Escenario interactivo 360° -->
+        <div class="viewer-stage-col">
+          <div class="stage-topbar">
+            <span id="viewer-angle-badge" class="mono-pill">0° · FRONTAL</span>
+            <div class="stage-tools">
+              <button type="button" id="toggle-autorotate" class="tool-pill" aria-pressed="false">Auto-giro</button>
+              <button type="button" id="toggle-zoom" class="tool-pill" aria-pressed="false">Zoom 1.65×</button>
+            </div>
+          </div>
+
+          <div id="turntable-stage" class="turntable-stage" tabindex="0" aria-label="Visor giratorio 360 grados. Arrastra horizontalmente o usa las flechas izquierda y derecha para girar.">
+            <div id="turntable-frame" class="turntable-frame">
+              <img id="turn-img-a" class="turn-img is-visible" src="" alt="" draggable="false">
+              <img id="turn-img-b" class="turn-img" src="" alt="" draggable="false">
+            </div>
+            <div class="stage-hint">Arrastra para girar 360°</div>
+          </div>
+
+          <div class="stage-controls">
+            <div class="angle-presets" role="group" aria-label="Ángulos del look">
+              <button type="button" class="angle-btn is-active" data-angle="0">0° Frontal</button>
+              <button type="button" class="angle-btn" data-angle="90">90° Perfil</button>
+              <button type="button" class="angle-btn" data-angle="180">180° Espalda</button>
+              <button type="button" class="angle-btn" data-angle="270">270° Perfil</button>
+            </div>
+            <div class="person-switcher">
+              <button type="button" id="prev-look-btn" class="switch-btn" aria-label="Look anterior">←</button>
+              <span id="look-counter" class="mono-counter">01 / 04</span>
+              <button type="button" id="next-look-btn" class="switch-btn" aria-label="Siguiente look">→</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ficha técnica y compra -->
+        <div class="viewer-info-col">
+          <button type="button" id="back-to-look-btn" class="back-look-btn" hidden>
+            ← Volver al look completo
+          </button>
+          <div class="info-eyebrow">
+            <span id="viewer-person-tag">LOOK 01</span>
+          </div>
+          <h2 id="viewer-garment-title" class="garment-title">Bañador Técnico</h2>
+          <div id="viewer-price" class="garment-price">125 €</div>
+          <p id="viewer-description" class="garment-desc"></p>
+
+          <dl id="viewer-specs" class="specs-grid"></dl>
+
+          <div id="look-items-section" class="look-items-section" hidden>
+            <div class="look-items-label">PRENDAS DE ESTE LOOK</div>
+            <div id="look-items-list" class="look-items-list"></div>
+          </div>
+
+          <div class="size-block">
+            <div class="size-header">
+              <span class="size-label">TALLA</span>
+              <span class="size-guide">Patronaje anatómico real</span>
+            </div>
+            <div id="size-options" class="size-options" role="radiogroup" aria-label="Seleccionar talla"></div>
+          </div>
+
+          <button type="button" id="add-to-cart-btn" class="primary-cta">
+            AÑADIR AL CARRITO
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal El Atelier -->
+  <div id="modal-atelier" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="atelier-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="modal-atelier"></div>
+    <div class="modal-card atelier-card">
+      <button type="button" class="modal-close" data-close-modal="modal-atelier" aria-label="Cerrar información de marca">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="atelier-layout">
+        <div class="atelier-emblem-col">
+          <img src="assets/tibet-logo.png" alt="Emblema TIBET" class="atelier-star-mark">
+        </div>
+        <div class="atelier-copy-col">
+          <h2 id="atelier-modal-title" class="section-title">TIBET</h2>
+          <p class="atelier-lead">
+            Cada prenda de ropa técnica de <strong>TIBET</strong> nace sobre mesa de corte tradicional, confeccionada una a una por modista con tejidos técnicos europeos de secado ultrarrápido.
+          </p>
+          <div class="atelier-pillars">
+            <div class="pillar-item">
+              <span class="pillar-num">01</span>
+              <div>
+                <h3>Del agua salada a la roca</h3>
+                <p>Poliamida reciclada de alta tenacidad resistente al salitre, la abrasión del granito y la radiación solar UV50+.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">02</span>
+              <div>
+                <h3>Costuras planas selladas</h3>
+                <p>Patronaje ergonómico sin rozaduras pensado tanto para natación en mar abierto como para travesías de media jornada.</p>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-num">03</span>
+              <div>
+                <h3>Patronaje anatómico</h3>
+                <p>Ajuste preciso pensado para acompañar el movimiento natural tanto dentro como fuera del agua.</p>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="atelier-to-collection-btn" class="primary-cta">EXPLORAR LA COLECCIÓN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cajón lateral Carrito -->
+  <aside id="cart-drawer" class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="modal-backdrop" data-close-modal="cart-drawer"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <div>
+          <span class="mono-label">TIBET</span>
+          <h2 id="cart-drawer-title" class="cart-title">TU CARRITO</h2>
+        </div>
+        <button type="button" class="modal-close static-close" data-close-modal="cart-drawer" aria-label="Cerrar carrito">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div id="cart-body" class="cart-body"></div>
+
+      <div id="cart-footer" class="cart-footer">
+        <div class="cart-row">
+          <span>Envío estándar</span>
+          <span class="mono-val">Cortesía 24/48h</span>
+        </div>
+        <div class="cart-total-row">
+          <span>SUBTOTAL</span>
+          <span id="cart-subtotal" class="cart-subtotal-val">0 €</span>
+        </div>
+        <button type="button" id="checkout-btn" class="primary-cta">CONFIRMAR PEDIDO</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
