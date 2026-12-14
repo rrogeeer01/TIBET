@@ -88,7 +88,10 @@
     collectionHeading: document.getElementById("collection-heading"),
     collectionCount: document.getElementById("collection-count"),
     collectionSort: document.getElementById("collection-sort"),
-    collectionGrid: document.getElementById("collection-grid")
+    collectionGrid: document.getElementById("collection-grid"),
+
+    mobileLooksGrid: document.getElementById("mobile-looks-grid"),
+    mobileToShopBtn: document.getElementById("mobile-to-shop-btn")
   };
 
   function loadFavorites() {
@@ -152,6 +155,29 @@
         openLookViewer(idx);
       });
       els.hotspotsLayer.appendChild(btn);
+    });
+  }
+
+  function buildMobileHomeLooks() {
+    if (!els.mobileLooksGrid) return;
+    els.mobileLooksGrid.innerHTML = "";
+    LOOKS.forEach(function (look, idx) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "mobile-look-card";
+      card.innerHTML =
+        '<div class="mobile-look-media">' +
+          '<img src="' + look.angles[0] + '" alt="' + look.garment + " — Look " + look.index + '">' +
+          '<span class="mobile-look-tag">LOOK ' + look.index + "</span>" +
+        "</div>" +
+        '<div class="mobile-look-body">' +
+          '<span class="mobile-look-title">' + look.garment + "</span>" +
+          '<span class="mobile-look-price">€' + look.price + ",00</span>" +
+        "</div>";
+      card.addEventListener("click", function () {
+        openLookViewer(idx);
+      });
+      els.mobileLooksGrid.appendChild(card);
     });
   }
 
@@ -978,6 +1004,10 @@
 
     els.addToCartBtn.addEventListener("click", addCurrentLookToCart);
 
+    if (els.mobileToShopBtn) {
+      els.mobileToShopBtn.addEventListener("click", openShopView);
+    }
+
     els.checkoutBtn.addEventListener("click", function () {
       if (state.cart.length === 0) return;
       state.cart = [];
@@ -989,6 +1019,7 @@
 
   function init() {
     buildInvisibleHotspots();
+    buildMobileHomeLooks();
     buildCollectionGrid();
     renderCart();
     bindEvents();
