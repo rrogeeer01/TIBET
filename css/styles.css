@@ -2024,3 +2024,17 @@ body.is-shop-open .pill {
   .nav-pill { display: flex; justify-content: space-between; gap: 0; }
   .nav-link { font-size: clamp(9px,2.7vw,12px); letter-spacing: .03em; }
 }
+
+.collection-shop-link {
+  align-self: flex-start;
+  background: transparent;
+  border: 0;
+  padding: 8px 0;
+  color: var(--text-dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.collection-shop-link:hover { color: var(--accent-coral-hover); }

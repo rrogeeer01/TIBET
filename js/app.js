@@ -212,6 +212,18 @@
     });
   }
 
+  function viewInShop(item) {
+    state.shopCategory = item.category;
+    openShopView();
+    var card = Array.from(els.shopGrid.children).find(function (node) {
+      return node.dataset.productId === item.id;
+    });
+    if (card) card.scrollIntoView({ block: "center" });
+    openLookViewer(item.lookIdx, item.itemId);
+    els.modal360.querySelector(".viewer-card").scrollTop = 0;
+    els.modal360.querySelector(".viewer-info-col").scrollTop = 0;
+  }
+
   function buildCollectionGrid() {
     if (!els.collectionGrid) return;
     var activeFilter = COLLECTION_FILTERS.find(function (f) { return f.id === state.collectionFilter; }) || COLLECTION_FILTERS[0];
@@ -298,6 +310,16 @@
         favBtn.textContent = nowFav ? "★" : "☆";
       });
 
+      var single = SHOP_ITEMS.find(function (item) { return item.id === look.id; });
+      if (single) {
+        var link = document.createElement("button");
+        link.type = "button";
+        link.className = "collection-shop-link";
+        link.textContent = "Ver en tienda →";
+        link.setAttribute("aria-label", "Ver en tienda · " + single.garment);
+        link.addEventListener("click", function () { viewInShop(single); });
+        card.querySelector(".shop-card-info").appendChild(link);
+      }
       els.collectionGrid.appendChild(card);
     });
   }
@@ -314,6 +336,10 @@
     if (state.activeItemId && look.items && look.items.length) {
       var found = look.items.find(function (it) { return it.id === state.activeItemId; });
       if (found) return found;
+    }
+    if (state.activeView === "shop") {
+      var single = SHOP_ITEMS.find(function (item) { return item.id === look.id; });
+      if (single) return Object.assign({}, look, { angles: single.angles });
     }
     return look;
   }
@@ -462,6 +488,7 @@
     list.forEach(function (item) {
       var card = document.createElement("article");
       card.className = "shop-card";
+      card.dataset.productId = item.id;
       var activeAngle = item.defaultAngle || 0;
       var isFav = state.favorites.indexOf(item.id) !== -1;
       var slides = (item.cardSlides && item.cardSlides.length)
@@ -559,7 +586,11 @@
   }
 
   function renderLookItemsList(look) {
-    if (!look.items || look.items.length === 0) {
+    var shopLinks = state.activeView !== "shop";
+    var items = shopLinks ? SHOP_ITEMS.filter(function (item) {
+      return item.lookIdx === state.activeLookIdx;
+    }) : (look.items || []);
+    if (!items.length) {
       els.lookItemsSection.hidden = true;
       els.lookItemsList.innerHTML = "";
       return;
@@ -568,19 +599,23 @@
     els.lookItemsSection.hidden = false;
     els.lookItemsList.innerHTML = "";
 
-    look.items.forEach(function (item) {
+    els.lookItemsSection.querySelector(".look-items-label").textContent =
+      shopLinks && items.length === 1 ? "PRENDA DE ESTE LOOK" : "PRENDAS DE ESTE LOOK";
+    items.forEach(function (item) {
+      var thumb = item.thumb || (item.cardSlides && item.cardSlides[0]) || item.angles[item.defaultAngle || 0];
       var row = document.createElement("button");
       row.type = "button";
       row.className = "look-item-row" + (state.activeItemId === item.id ? " is-active" : "");
       row.innerHTML =
-        '<img class="look-item-thumb" src="' + item.thumb + '" alt="' + item.garment + '">' +
+        '<img class="look-item-thumb" src="' + thumb + '" alt="' + item.garment + '">' +
         '<span class="look-item-meta">' +
           '<span class="look-item-name">' + item.garment + "</span>" +
-          '<span class="look-item-price">' + item.price + " €</span>" +
+          '<span class="look-item-price">' + item.price + (shopLinks ? " € · Ver en tienda" : " €") + "</span>" +
         "</span>" +
         '<span class="look-item-arrow" aria-hidden="true">→</span>';
 
       row.addEventListener("click", function () {
+        if (shopLinks) return viewInShop(item);
         if (state.activeItemId === item.id) return;
         selectLookItem(item.id);
       });
@@ -596,7 +631,7 @@
     preloadAngles(product.angles);
 
     els.backToLookBtn.hidden = !isSingle;
-    els.personTag.textContent = isSingle ? ("LOOK " + look.index + " · PRENDA INDIVIDUAL") : ("LOOK " + look.index);
+    els.personTag.textContent = state.activeView === "shop" && !look.items?.length ? "TIENDA · PRENDA INDIVIDUAL" : isSingle ? ("LOOK " + look.index + " · PRENDA INDIVIDUAL") : ("LOOK " + look.index);
     els.garmentTitle.textContent = product.garment;
     els.garmentPrice.textContent = product.price + " €";
     els.garmentDesc.textContent = product.description;
