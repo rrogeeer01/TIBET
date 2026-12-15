@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#0f1417">
-  <title>TIBET</title>
+  <title>TIBET — Ropa técnica • Mar y montaña</title>
   <link rel="icon" type="image/png" sizes="128x128" href="assets/favicon.png">
   <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon.png">
@@ -50,7 +50,7 @@
         <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
       </svg>
       <span>CARRITO</span>
-      <span id="cart-count" class="cart-badge">0</span>
+      <span id="cart-count" aria-live="polite" class="cart-badge">0</span>
     </button>
   </header>
 
@@ -58,7 +58,7 @@
   <main id="top" class="hero-viewport">
     <div class="scene-stage" id="scene-stage">
       <img
-        id="hero-image"
+        id="hero-image" fetchpriority="high"
         src="assets/hero-panorama.jpg"
         alt="Panorámica continua TIBET con cuatro personas en el paisaje"
         draggable="false"
@@ -69,25 +69,23 @@
 
     <!-- Titular editorial izquierdo -->
     <section class="hero-editorial" aria-label="Presentación TIBET">
-      <h1 class="hero-title">
-        <span>DEL</span>
-        <span>ACANTILADO</span>
-        <span>A LA</span>
-        <span>CUMBRE.</span>
-      </h1>
-      <p class="hero-subtitle">
-        Ropa técnica confeccionada a mano por modista. Haz clic en cualquier persona para explorar su look en 360°.
-      </p>
+      <div class="drop">DROP 01 &nbsp; / &nbsp; MAR Y MONTAÑA</div>
+      <h1 class="hero-title"><span>Del acantilado</span> <span>a la cumbre.</span></h1>
+      <p class="hero-subtitle">Ropa técnica confeccionada a mano.</p>
+      <div class="hero-actions">
+        <button id="discover" type="button">Ver tienda <span aria-hidden="true">↗</span></button>
+        <button id="view-looks" type="button">Explorar looks 360°</button>
+      </div>
     </section>
 
     <!-- Sección móvil bajo la panorámica completa (oculta en escritorio) -->
     <section id="mobile-home-looks" class="mobile-home-looks" aria-label="Explorar looks en 360 grados">
       <div class="mobile-looks-header">
         <span class="mobile-looks-kicker">EXPLORAR EN 360°</span>
-        <p class="mobile-looks-hint">Toca cualquier persona en la escena o elige un look</p>
+        <p class="mobile-looks-hint">Toca una persona en la foto o elige un look.</p>
       </div>
       <div id="mobile-looks-grid" class="mobile-looks-grid"></div>
-      <button type="button" id="mobile-to-shop-btn" class="primary-cta mobile-shop-cta">VER PRENDAS SUELTAS EN TIENDA</button>
+      <button type="button" id="mobile-to-shop-btn" class="primary-cta mobile-shop-cta">VER TODAS LAS PRENDAS</button>
     </section>
   </main>
 
@@ -111,7 +109,7 @@
         </label>
       </div>
 
-      <div id="shop-grid" class="shop-grid"></div>
+      <div id="shop-grid" aria-live="polite" class="shop-grid"></div>
     </div>
   </section>
 
@@ -135,7 +133,7 @@
         </label>
       </div>
 
-      <div id="collection-grid" class="shop-grid"></div>
+      <div id="collection-grid" aria-live="polite" class="shop-grid"></div>
     </div>
   </section>
 
@@ -279,15 +277,12 @@
       <div id="cart-body" class="cart-body"></div>
 
       <div id="cart-footer" class="cart-footer">
-        <div class="cart-row">
-          <span>Envío estándar</span>
-          <span class="mono-val">Cortesía 24/48h</span>
-        </div>
+        <p class="demo-note">Tienda de demostración. No se realizará ningún cobro ni envío.</p>
         <div class="cart-total-row">
           <span>SUBTOTAL</span>
           <span id="cart-subtotal" class="cart-subtotal-val">0 €</span>
         </div>
-        <button type="button" id="checkout-btn" class="primary-cta">CONFIRMAR PEDIDO</button>
+        <button type="button" id="checkout-btn" class="primary-cta">SIMULAR PEDIDO</button>
       </div>
     </div>
   </aside>
