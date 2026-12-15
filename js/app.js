@@ -337,10 +337,6 @@
       var found = look.items.find(function (it) { return it.id === state.activeItemId; });
       if (found) return found;
     }
-    if (state.activeView === "shop") {
-      var single = SHOP_ITEMS.find(function (item) { return item.id === look.id; });
-      if (single) return Object.assign({}, look, { angles: single.angles });
-    }
     return look;
   }
 
@@ -623,12 +619,18 @@
     });
   }
 
+  // La ficha conserva los datos de la prenda, pero muestra el look de cuerpo entero.
+  function viewerAngles(product) {
+    return state.activeView === "shop" ? LOOKS[state.activeLookIdx].angles : product.angles;
+  }
+
   function renderActiveViewerProduct() {
     var look = LOOKS[state.activeLookIdx];
     var product = getActiveProduct();
     var isSingle = Boolean(state.activeItemId && product !== look);
 
-    preloadAngles(product.angles);
+    els.turntableStage.classList.toggle("full-look", state.activeView === "shop");
+    preloadAngles(viewerAngles(product));
 
     els.backToLookBtn.hidden = !isSingle;
     els.personTag.textContent = state.activeView === "shop" && !look.items?.length ? "TIENDA · PRENDA INDIVIDUAL" : isSingle ? ("LOOK " + look.index + " · PRENDA INDIVIDUAL") : ("LOOK " + look.index);
@@ -719,8 +721,9 @@
     var nextAngle = ANGLES[(sector + 1) % 4];
     var t = (deg - baseAngle) / 90;
 
-    var srcA = product.angles[baseAngle];
-    var srcB = product.angles[nextAngle];
+    var angles = viewerAngles(product);
+    var srcA = angles[baseAngle];
+    var srcB = angles[nextAngle];
 
     if (els.turnImgA.getAttribute("src") !== srcA) {
       els.turnImgA.src = srcA;

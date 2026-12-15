@@ -2038,3 +2038,14 @@ body.is-shop-open .pill {
   cursor: pointer;
 }
 .collection-shop-link:hover { color: var(--accent-coral-hover); }
+
+/* Reserva espacio para que la indicación de giro no tape los pies. */
+.turntable-stage.full-look .turntable-frame {
+  position: absolute;
+  inset: 4px 0 34px;
+  height: auto;
+}
+.turntable-stage.full-look .stage-hint {
+  bottom: 5px;
+  white-space: nowrap;
+}
