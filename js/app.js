@@ -97,7 +97,8 @@
   function loadFavorites() {
     try {
       var raw = window.localStorage.getItem(FAVS_KEY);
-      return raw ? JSON.parse(raw) : [];
+      var favorites = raw ? JSON.parse(raw) : [];
+      return Array.isArray(favorites) ? favorites : [];
     } catch (e) {
       return [];
     }
@@ -114,7 +115,12 @@
   function loadCart() {
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      var cart = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(cart)) return [];
+      return cart.filter(function (item) {
+        return item && typeof item.id === "string" && typeof item.size === "string" &&
+          Number.isSafeInteger(item.qty) && item.qty > 0;
+      });
     } catch (e) {
       return [];
     }
@@ -357,6 +363,7 @@
 
   function setActivePage(view) {
     state.activeView = view;
+    if (view === "explore") document.getElementById("top").scrollTop = 0;
     els.shopView.hidden = view !== "shop";
     els.collectionView.hidden = view !== "collection";
     document.body.classList.toggle("is-shop-open", view === "shop" || view === "collection");
@@ -1020,11 +1027,10 @@
   }
 
   function init() {
+    bindEvents();
     buildInvisibleHotspots();
     buildMobileHomeLooks();
-    buildCollectionGrid();
     renderCart();
-    bindEvents();
   }
 
   init();
