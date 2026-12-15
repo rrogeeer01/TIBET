@@ -3,7 +3,7 @@
 
   var DATA = window.TIBET_DATA;
   var LOOKS = DATA.LOOKS;
-  var SHOP_CATEGORIES = (DATA.SHOP_CATEGORIES || []).concat({ id: "saved", label: "★ Favoritos" });
+  var SHOP_CATEGORIES = DATA.SHOP_CATEGORIES || [];
   var SHOP_ITEMS = DATA.SHOP_ITEMS || [];
   var ANGLES = DATA.ANGLES;
   var ANGLE_LABELS = DATA.ANGLE_LABELS;
@@ -146,12 +146,11 @@
       var btn = document.createElement("button");
       btn.type = "button";
       btn.className = "person-hitbox";
-      btn.dataset.caption = look.index + " / " + look.name;
       btn.style.left = look.hitbox.left + "%";
       btn.style.top = look.hitbox.top + "%";
       btn.style.width = look.hitbox.width + "%";
       btn.style.height = look.hitbox.height + "%";
-      btn.setAttribute("aria-label", "Explorar look " + look.index + ", " + look.garment + " en 360°");
+      btn.setAttribute("aria-label", "Explorar look " + look.index + " en 360°");
       btn.addEventListener("click", function () {
         openLookViewer(idx);
       });
@@ -168,7 +167,7 @@
       card.className = "mobile-look-card";
       card.innerHTML =
         '<div class="mobile-look-media">' +
-          '<img loading="lazy" src="' + look.angles[0] + '" alt="' + look.garment + " — Look " + look.index + '">' +
+          '<img src="' + look.angles[0] + '" alt="' + look.garment + " — Look " + look.index + '">' +
           '<span class="mobile-look-tag">LOOK ' + look.index + "</span>" +
         "</div>" +
         '<div class="mobile-look-body">' +
@@ -184,7 +183,6 @@
 
   var COLLECTION_FILTERS = [
     { id: "all", label: "Todos los Looks" },
-    { id: "saved", label: "★ Favoritos" },
     { id: "sets", label: "Conjuntos" },
     { id: "single", label: "Pieza única" }
   ];
@@ -214,7 +212,6 @@
     var indexed = LOOKS.map(function (look, idx) {
       return { look: look, idx: idx };
     }).filter(function (entry) {
-      if (state.collectionFilter === "saved") return state.favorites.includes(entry.look.id);
       var hasSet = entry.look.items && entry.look.items.length > 0;
       if (state.collectionFilter === "sets") return hasSet;
       if (state.collectionFilter === "single") return !hasSet;
@@ -230,7 +227,7 @@
     if (els.collectionHeading && activeFilter) els.collectionHeading.textContent = activeFilter.label;
     if (els.collectionCount) els.collectionCount.textContent = "(" + indexed.length + ")";
 
-    els.collectionGrid.innerHTML = indexed.length ? "" : '<p class="empty-saved">No hay looks guardados. Pulsa ☆ en un look para verlo aquí.</p>';
+    els.collectionGrid.innerHTML = "";
     indexed.forEach(function (entry) {
       var look = entry.look;
       var idx = entry.idx;
@@ -253,7 +250,7 @@
           '<button type="button" class="shop-badge-360" aria-label="Explorar look en 360°">360°</button>' +
         "</div>" +
         '<div class="shop-card-info">' +
-          '<button type="button" class="shop-card-title">' + look.garment + "</button>" +
+          '<h3 class="shop-card-title">' + look.garment + "</h3>" +
           '<div class="shop-card-price">€' + look.price + ",00</div>" +
           '<span class="collection-card-meta">' + metaText + "</span>" +
         "</div>";
@@ -284,7 +281,6 @@
         });
       });
 
-      favBtn.setAttribute("aria-pressed", String(isFav));
       favBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         var pos = state.favorites.indexOf(look.id);
@@ -292,10 +288,8 @@
         else state.favorites.splice(pos, 1);
         saveFavorites();
         var nowFav = state.favorites.indexOf(look.id) !== -1;
-        favBtn.setAttribute("aria-pressed", String(nowFav));
         favBtn.classList.toggle("is-fav", nowFav);
         favBtn.textContent = nowFav ? "★" : "☆";
-        if (state.collectionFilter === "saved") buildCollectionGrid();
       });
 
       els.collectionGrid.appendChild(card);
@@ -363,8 +357,6 @@
 
   function setActivePage(view) {
     state.activeView = view;
-    document.getElementById("top").inert = view !== "explore";
-    if (view === "explore") document.getElementById("top").scrollTop = 0;
     els.shopView.hidden = view !== "shop";
     els.collectionView.hidden = view !== "collection";
     document.body.classList.toggle("is-shop-open", view === "shop" || view === "collection");
@@ -447,7 +439,6 @@
     if (!els.shopGrid) return;
     var activeCat = SHOP_CATEGORIES.find(function (c) { return c.id === state.shopCategory; }) || SHOP_CATEGORIES[0];
     var list = SHOP_ITEMS.filter(function (it) {
-      if (state.shopCategory === "saved") return state.favorites.includes(it.id);
       return state.shopCategory === "all" || it.category === state.shopCategory;
     }).slice();
 
@@ -460,7 +451,7 @@
     if (els.shopHeading && activeCat) els.shopHeading.textContent = activeCat.label;
     if (els.shopCount) els.shopCount.textContent = "(" + list.length + ")";
 
-    els.shopGrid.innerHTML = list.length ? "" : '<p class="empty-saved">No hay prendas guardadas. Pulsa ☆ en una prenda para verla aquí.</p>';
+    els.shopGrid.innerHTML = "";
     list.forEach(function (item) {
       var card = document.createElement("article");
       card.className = "shop-card";
@@ -489,7 +480,7 @@
           '<div class="shop-quick-sizes" hidden>' + sizesHtml + "</div>" +
         "</div>" +
         '<div class="shop-card-info">' +
-          '<button type="button" class="shop-card-title">' + item.garment + "</button>" +
+          '<h3 class="shop-card-title">' + item.garment + "</h3>" +
           '<div class="shop-card-price">€' + item.price + ",00</div>" +
           '<span class="shop-swatch" style="background:' + item.colorHex + '" title="' + item.colorName + '"></span>' +
         "</div>";
@@ -518,7 +509,6 @@
         });
       });
 
-      favBtn.setAttribute("aria-pressed", String(isFav));
       favBtn.addEventListener("click", function (e) {
         e.stopPropagation();
         var pos = state.favorites.indexOf(item.id);
@@ -526,10 +516,8 @@
         else state.favorites.splice(pos, 1);
         saveFavorites();
         var nowFav = state.favorites.indexOf(item.id) !== -1;
-        favBtn.setAttribute("aria-pressed", String(nowFav));
         favBtn.classList.toggle("is-fav", nowFav);
         favBtn.textContent = nowFav ? "★" : "☆";
-        if (state.shopCategory === "saved") renderShopGrid();
       });
 
       quickBtn.addEventListener("click", function (e) {
@@ -869,8 +857,6 @@
   }
 
   function bindEvents() {
-    document.getElementById("discover").addEventListener("click", openShopView);
-    document.getElementById("view-looks").addEventListener("click", openCollectionView);
     if (els.heroImage.complete) {
       syncSceneRatio();
     } else {
@@ -1036,6 +1022,7 @@
   function init() {
     buildInvisibleHotspots();
     buildMobileHomeLooks();
+    buildCollectionGrid();
     renderCart();
     bindEvents();
   }
